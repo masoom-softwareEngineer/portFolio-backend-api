@@ -1,0 +1,10 @@
+import  { type Request, type Response } from "express";
+import { AdminData } from "../Model/AdminSchema.js";
+export const getData = async(req: Request , res:Response)=>{
+    try{
+        const getresponse = await AdminData.find({})
+        res.status(200).json({message: 'Data get successfully' , getresponse})
+    }catch(err){
+        res.status(500).json({message: 'Data get Failed', err})
+    }
+}
