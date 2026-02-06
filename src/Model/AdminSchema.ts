@@ -19,20 +19,48 @@ export const AdminSchema = new Schema<newType>({
 })
 export const AdminData = mongoose.model<newType>('adminData',AdminSchema)
 
-import { type getGrowthdataType } from "../types/adminSchemaType.js";
-export interface newgrowthdata extends getGrowthdataType , Document{}
-export const growDataSchema = new Schema<newgrowthdata>({
-    skill:[ {
+import { type GrowthDataType } from "../types/adminSchemaType.js";
+
+export interface GrowthDocument extends GrowthDataType, Document {}
+
+const growDataSchema = new Schema<GrowthDocument>({
+  year: {
+    type: Number,
+    default: new Date().getFullYear()
+  },
+
+  status: {
+    type: String,
+    enum: ["ongoing", "completed"],
+    default: "ongoing"
+  },
+
+  skill: [
+    {
+      name: {
         type: String,
         required: true
-    }],
-    year:{
+      },
+      percentage: {
         type: Number,
-        required: true,
-        unique: true
-    },
-    percentage:{
-        type: Number,
-        required: true,}
-})
-export const GrowthData = mongoose.model<newgrowthdata>('growth',growDataSchema)
+        required: true
+      }
+    }
+  ],
+
+  highlights: 
+    {
+      type: String
+    }
+  ,
+
+  updatedAt: {
+    type: Date,
+    default: Date.now
+  }
+});
+
+export const GrowthData = mongoose.model<GrowthDocument>(
+  "growth",
+  growDataSchema
+);

@@ -12,8 +12,15 @@ export interface CreateAdminType{
 
 }
 
-export interface getGrowthdataType{
-    skill: string[],
-    year: number,
-    percentage: number
+export interface GrowthSkillType {
+  name: string;
+  percentage: number;
+}
+
+export interface GrowthDataType {
+  year: Date;
+  status?: "ongoing" | "completed";
+  skill: GrowthSkillType[];
+  highlights?: string;
+  updatedAt?: Date;
 }
