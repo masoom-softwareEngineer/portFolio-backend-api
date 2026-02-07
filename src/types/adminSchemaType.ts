@@ -18,7 +18,7 @@ export interface GrowthSkillType {
 }
 
 export interface GrowthDataType {
-  year: Date;
+  year: string;
   status?: "ongoing" | "completed";
   skill: GrowthSkillType[];
   highlights?: string;

@@ -25,8 +25,8 @@ export interface GrowthDocument extends GrowthDataType, Document {}
 
 const growDataSchema = new Schema<GrowthDocument>({
   year: {
-    type: Number,
-    default: new Date().getFullYear()
+    type: String,
+    required: true,
   },
 
   status: {

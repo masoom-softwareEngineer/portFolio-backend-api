@@ -16,4 +16,11 @@ export const upsertGrowthData = async (req: Request, res: Response) => {
     res.status(500).json({ message: "Server error", error: error.message });
   }
 };
-
+export const getGrowth = async(req: Request, res: Response)=>{
+    try{
+        const getresponse = await GrowthData.find({})
+        res.status(200).json({message:'GrowthData is get successfully', getresponse})
+    }catch(err){
+        res.status(500).json({message: 'Do not get growth Data '})
+    }
+}
