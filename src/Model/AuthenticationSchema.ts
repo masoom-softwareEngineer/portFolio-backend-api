@@ -15,6 +15,11 @@ const SignupSchema = new Schema<newType>({
         type: String,
         required: true,
         unique: true
+    },
+    role:{
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
     }
 })
 export const NewSignup = mongoose.model<newType>('Authentication', SignupSchema)
