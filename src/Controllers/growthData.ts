@@ -24,3 +24,12 @@ export const getGrowth = async(req: Request, res: Response)=>{
         res.status(500).json({message: 'Do not get growth Data '})
     }
 }
+export const deleteGrowthdata = async(req: Request, res: Response) =>{
+    try{
+        const id = req.params.id
+        const growthId = await GrowthData.findByIdAndDelete(id)
+        res.status(200).json({message: 'Data is Deleted Succeffully', growthId})
+    }catch(err){
+        res.status(500).json({message: "Data is Not Delete ", err})
+    }
+}

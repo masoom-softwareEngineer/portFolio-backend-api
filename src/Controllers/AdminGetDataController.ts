@@ -8,3 +8,12 @@ export const getData = async(req: Request , res:Response)=>{
         res.status(500).json({message: 'Data get Failed', err})
     }
 }
+export const deleteData = async(req: Request, res: Response) =>{
+    try{
+        const id = req.params.id
+        const deleteId = await AdminData.findByIdAndDelete(id)
+        res.status(200).json({message: 'Data is Deleted Succeffully', deleteId})
+    }catch(err){
+        res.status(500).json({message: "Data is Not Delete ", err})
+    }
+}
