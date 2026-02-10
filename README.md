@@ -130,3 +130,95 @@ This ensures **data integrity and security**.
 ---
 ---
 
+## 🔗 API Endpoints Overview
+
+Below is a structured overview of the main backend API routes used in this project.
+
+### 🔐 Authentication Routes
+| Method | Endpoint | Description |
+|------|---------|------------|
+| POST | `/api/auth/signup` | Create a new user account |
+| POST | `/api/auth/login` | Login user and return JWT token |
+
+---
+
+### 👤 Admin Protected Routes
+| Method | Endpoint | Description |
+|------|---------|------------|
+| POST | `/api/admin/create-growth` | Create growth timeline data |
+| GET  | `/api/admin/get-growth` | Fetch all growth data |
+| DELETE | `/api/admin/delete/:id` | Delete data by ID |
+| PUT | `/api/admin/update/:id` | Update existing data |
+
+> All admin routes are protected by **JWT + role-based middleware**.
+
+---
+
+## 📂 Backend Folder Structure
+
+```bash
+backend/
+├── Controllers/
+│   ├── AuthenticationController.ts
+│   ├── AdminController.ts
+│   ├── aiSearchController.ts
+│   ├── ContactUsController.ts
+│   ├── growthData.ts
+│   ├── Middleware/
+│   ├── adminMiddleware.ts
+│
+├── Models/
+│   ├── AuthenticationSchema.ts
+│   ├── AdminSchema.ts
+│
+├── Routes/
+│   ├── authenticationRouter.ts
+│   ├── aiRouter.ts
+│   ├── AdminRouter.ts
+│
+│ Types/
+│   ├── AdminSchemaType.ts
+│   ├── AuthenticationType.ts
+│   
+├── config/
+│   └── db.ts
+│
+├── app.ts
+├── server.ts
+
+---
+```
+
+## ⚙️ Environment Variables & Setup
+
+This backend uses environment variables to keep sensitive data secure.
+
+### 📄 Create `.env` File
+
+Create a `.env` file in the **root of the backend folder** and add the following:
+
+```env
+PORT=9000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+API_KEY=your_ai_api_key
+RESEND_API_KEY=your_resend-key
+```
+### Install Dependencies
+```
+npm install
+```
+### Run in Development Mode
+```
+npm run dev
+```
+### Build for Production
+```
+npm run build
+```
+---
+### 🛡️ Security Notes
+- JWT tokens are used for authentication
+- Role-based authorization protects admin routes
+- Passwords are encrypted using bcrypt
+- Environment variables protect sensitive keys
