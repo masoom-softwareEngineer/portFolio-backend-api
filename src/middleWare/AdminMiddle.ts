@@ -1,8 +1,8 @@
 import jwt from "jsonwebtoken";
-import type { Request, Response , NextFunction } from "express";
+import type { Request, Response, NextFunction } from "express";
 import dotenv from 'dotenv'
 dotenv.config()
-const adminMiddleware = (req:Request, res:Response, next:NextFunction) => {
+const adminMiddleware = (req: Request, res: Response, next: NextFunction) => {
   try {
     const authHeader = req.headers.authorization;
 
@@ -12,15 +12,15 @@ const adminMiddleware = (req:Request, res:Response, next:NextFunction) => {
 
     const token = authHeader.split(" ")[1];
 
-    if(!token){
-        return res.status(401).json({message:'Token missing'})
+    if (!token) {
+      return res.status(401).json({ message: 'Token missing' })
     }
-    const decoded = jwt.verify(token, process.env.JWT_SECRET as string )as any;
+    const decoded = jwt.verify(token, process.env.JWT_SECRET as string) as any;
     if (decoded.role !== "admin") {
       return res.status(403).json({ message: "Admin access only" });
     }
 
-    ( req as any).user = decoded;
+    (req as any).user = decoded;
     next();
 
   } catch (error) {

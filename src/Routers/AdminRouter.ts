@@ -8,7 +8,7 @@ import { upsertGrowthData , getGrowth,deleteGrowthdata} from '../Controllers/gro
 AdminRouter.post('/create/data',adminMiddleware, CreateController)
 AdminRouter.get('/get/data', getData)
 AdminRouter.post('/contactus', ContactUs)
-AdminRouter.post('/upsertGrowthData',adminMiddleware, upsertGrowthData)
+AdminRouter.post('/upsertGrowthData', upsertGrowthData)
 AdminRouter.get('/getGrowthdata', getGrowth)
 AdminRouter.delete('/deleteData/:id',adminMiddleware, deleteData)
 AdminRouter.delete('/deleteGrowthdata/:id',adminMiddleware, deleteGrowthdata)
