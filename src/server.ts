@@ -8,7 +8,7 @@ import cors from 'cors'
 import AdminRouter from './Routers/AdminRouter.js'
 import AIRouter from './Routers/aiRouter.js'
 import authRouter from './Routers/AuthenticationRouter.js';
-const port = 9000
+const PORT = Number(process.env.PORT)
 app.use(cors())
 app.use(express.json())
 app.get('/', (req, res) => {
@@ -17,6 +17,6 @@ app.get('/', (req, res) => {
 app.use('/admin',AdminRouter)
 app.use('/search',AIRouter)
 app.use('/auth', authRouter)
-app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
+app.listen(PORT,'0.0.0.0', () => {
+  console.log(`Server is Live on Port:  ${PORT}`)
 })
