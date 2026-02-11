@@ -8,7 +8,7 @@ import cors from 'cors'
 import AdminRouter from './Routers/AdminRouter.js'
 import AIRouter from './Routers/aiRouter.js'
 import authRouter from './Routers/AuthenticationRouter.js';
-const PORT = Number(process.env.PORT)
+const PORT = Number(process.env.PORT) || 9000
 app.use(cors())
 app.use(express.json())
 app.get('/', (req, res) => {
