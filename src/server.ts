@@ -20,3 +20,4 @@ app.use('/auth', authRouter)
 app.listen(PORT,'0.0.0.0', () => {
   console.log(`Server is Live on Port:  ${PORT}`)
 })
+export default app;
